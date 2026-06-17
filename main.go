@@ -1,22 +1,39 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type User struct {
 	Name string
 	Age  int
 }
 
-func createNewUser(name string, age int) User {
-	user := User{Name: name, Age: age}
+func NewUser(name string, age int) *User {
+	return &User{
+		Name: name,
+		Age:  age,
+	}
+}
 
-	return user
+func (u User) String() string {
+	return fmt.Sprintf(
+		"Name: %s, Age: %d",
+		u.Name,
+		u.Age,
+	)
+}
+
+func (u *User) HaveBirthday() {
+	u.Age++
 }
 
 func main() {
-	user1 := createNewUser("Alexander", 24)
-	user2 := createNewUser("Artem", 25)
-	user3 := createNewUser("Daniil", 26)
+	user := NewUser("Alexander", 24)
 
-	fmt.Println(user1, user2, user3)
+	fmt.Println(user)
+
+	user.HaveBirthday()
+
+	fmt.Println(user)
 }
